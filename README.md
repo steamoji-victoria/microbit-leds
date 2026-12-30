@@ -29,10 +29,11 @@ The micro:bit build is below; the Arduino option is under [Arduino tree](#arduin
 | BBC micro:bit (V2 recommended) | Wired with ring terminals bolted to P0 and GND (below) |
 | 2 × M3 bolts (about 6–8 mm) and 2 × M3 nuts | Bolt the wires to the micro:bit's P0 and GND rings |
 | 2 × M3 ring terminals | Crimped or soldered onto the ends of the P0 and GND wires |
-| WS2811 12 V pixel string(s), 50 LEDs each | Wires: printed = 12 V+, plain black = DATA, dotted = GND. Data enters at the input (DI) end |
-| 12 V power supply, 5 A | Sized for the strings; a Mean Well unit is a good choice |
-| 5 A blade fuse and holder | On the 12 V+ line to the lights |
-| 12 V → 5 V buck converter | Powers the level shifter chip |
+| WS2811 12 V pixel string(s), 50 LEDs each | Wires: printed = 12 V+, plain black = DATA, dotted = GND. Data enters at the input (DI) end (Amazon Link: https://link.amazon/B0iIteKgA) |
+| 12 V power supply, 5 A | Sized for the strings (Amazon Link: https://link.amazon/B0c8DSaeE) |
+| 5 A blade fuse and holder | On the 12 V+ line to the lights (Amazon Link: https://link.amazon/B08D6gKLy) |
+| 12 V → 5 V buck converter | Powers the level shifter chip (Amazon Link: https://link.amazon/B04bLotvq) |
+| 3-pin JST SM connectors | Plug the light strings into the station so they can be unplugged (Amazon Link: https://link.amazon/B098AZ4MV) |
 | 74AHCT125 level shifter (DIP-14) | Boosts the micro:bit's 3.3 V data signal to 5 V |
 | 330 Ω resistor | In the data line, close to the chip |
 | 100 µF capacitors: 1 for the breadboard, 3 for the lights | Rated 16 V or more (25 V better) on the 12 V line |
