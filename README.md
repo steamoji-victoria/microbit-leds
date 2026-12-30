@@ -5,7 +5,7 @@ Programmable Christmas lights for Steamoji Victoria: a **micro:bit light station
 | Folder | What's in it |
 | --- | --- |
 | `microbit/` | MicroPython programs for the micro:bit light station |
-| `makecode/` | The same Christmas patterns for MakeCode (JavaScript that converts to blocks) |
+| `makecode/` | MakeCode programs (JavaScript that converts to blocks): the Christmas patterns, and *O Christmas Tree* with lights that change with the music |
 | `arduino/` | Arduino Uno sketches for the tree (one folder per sketch, as the Arduino IDE expects) |
 
 ## micro:bit or Arduino?
@@ -116,6 +116,8 @@ There is no strobing or whole-strip flashing, for seizure safety. Keep any patte
 3. **Download** to the micro:bit. You can switch back to **Blocks** afterwards to see it as blocks.
 
 `NUM`, `STEP_MS` and `PATTERN_MS` at the top match the Python settings. If red shows as green, change `NeoPixelMode.RGB_RGB` to `NeoPixelMode.RGB`.
+
+**Lights with music:** `makecode/o_christmas_tree.ts` plays *O Christmas Tree* on the micro:bit V2's built-in speaker. The chorus switches the whole tree between red, green and white on the beat, and the verse turns red/green stripes one step per note. Paste it in the same way; `beatMs` sets the speed. It needs a **micro:bit V2**, because a V1 has no speaker and its sound would come out of P0, the lights' data pin. The program's `pins.setAudioPinEnabled(false)` line keeps the music off P0 for the same reason.
 
 **Starting from scratch with blocks:** kids can build their own with the same wiring:
 
