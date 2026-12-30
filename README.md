@@ -34,7 +34,7 @@ The micro:bit build is below; the Arduino option is under [Arduino tree](#arduin
 | 5 A blade fuse and holder | On the 12 V+ line to the lights (Amazon Link: https://link.amazon/B08D6gKLy) |
 | 12 V → 5 V buck converter | Powers the level shifter chip (Amazon Link: https://link.amazon/B04bLotvq) |
 | 3-pin JST SM connectors | Plug the light strings into the station so they can be unplugged (Amazon Link: https://link.amazon/B098AZ4MV) |
-| 74AHCT125 level shifter (DIP-14) | Boosts the micro:bit's 3.3 V data signal to 5 V |
+| 74AHCT125 level shifter (DIP-14) | Boosts the micro:bit's 3.3 V data signal to 5 V (PiShop.ca link: https://www.pishop.ca/product/74ahct125-quad-level-shifter-3v-to-5v-74ahct125/) |
 | 330 Ω resistor | In the data line, close to the chip |
 | 100 µF capacitors: 1 for the breadboard, 3 for the lights | Rated 16 V or more (25 V better) on the 12 V line |
 | Half-size breadboard and jumper wires | A solderable breadboard makes it permanent |
