@@ -8,17 +8,32 @@ Programmable Christmas lights for Steamoji Victoria: a **micro:bit light station
 | `makecode/` | The same Christmas patterns for MakeCode (JavaScript that converts to blocks) |
 | `arduino/` | Arduino Uno sketches for the tree (one folder per sketch, as the Arduino IDE expects) |
 
+## micro:bit or Arduino?
+
+Either board can run the lights; they suit different jobs.
+
+| | micro:bit | Arduino Uno |
+| --- | --- | --- |
+| **Hardware** | More parts: its 3.3 V signal needs the 74AHCT125 level shifter, a 5 V supply for the chip and a breadboard | Simpler: its 5 V data pin drives the lights directly through one 330 Ω resistor, and it can run from the 12 V supply |
+| **Coding** | Easy: Python or MakeCode blocks in a web browser, made for kids | Harder: C++ in the Arduino IDE, with libraries to install and code to compile |
+| **Best for** | A station kids program themselves | A fixed display that grown-ups set up, like the tree with its dial panel |
+
+The micro:bit build is below; the Arduino option is under [Arduino tree](#arduino-tree).
+
 ## micro:bit light station
 
 ### Parts
 
 | Part | Notes |
 | --- | --- |
-| BBC micro:bit (V2 recommended) | Plus a MakerBit or edge-connector breakout, or crocodile clips |
-| WS2811 12 V pixel string(s), 50 LEDs each | Wires: printed = 12 V+, plain black = DATA, dotted = GND. Data enters at the input (DI) end |
-| 12 V power supply, 5 A | Sized for the strings; a Mean Well unit is a good choice |
-| 5 A blade fuse and holder | On the 12 V+ line to the lights |
-| 12 V → 5 V buck converter | Powers the level shifter chip |
+| BBC micro:bit (V2 recommended) | Wired with ring terminals bolted to P0 and GND (below) |
+| 2 × M3 bolts (about 6–8 mm) and 2 × M3 nuts | Bolt the wires to the micro:bit's P0 and GND rings |
+| 2 × M3 ring terminals | Crimped or soldered onto the ends of the P0 and GND wires |
+| WS2811 12 V pixel string(s), 50 LEDs each | Wires: printed = 12 V+, plain black = DATA, dotted = GND. Data enters at the input (DI) end (Amazon Link: https://link.amazon/B0iIteKgA) |
+| 12 V power supply, 5 A | Sized for the strings (Amazon Link: https://link.amazon/B0c8DSaeE) |
+| 5 A blade fuse and holder | On the 12 V+ line to the lights (Amazon Link: https://link.amazon/B08D6gKLy) |
+| 12 V → 5 V buck converter | Powers the level shifter chip (Amazon Link: https://link.amazon/B04bLotvq) |
+| 3-pin JST SM connectors | Plug the light strings into the station so they can be unplugged (Amazon Link: https://link.amazon/B098AZ4MV) |
 | 74AHCT125 level shifter (DIP-14) | Boosts the micro:bit's 3.3 V data signal to 5 V |
 | 330 Ω resistor | In the data line, close to the chip |
 | 100 µF capacitors: 1 for the breadboard, 3 for the lights | Rated 16 V or more (25 V better) on the 12 V line |
@@ -51,6 +66,18 @@ Put the 74AHCT125 across the centre gap in rows 1–7, notch at row 1: pins 1–
 | 14 | VCC | + rail (5 V). Without this jumper nothing lights |
 
 Join the left and right rails (+ to +, − to −). The **micro:bit** needs only two wires: **P0** to row 2 and **GND** to the − rail. Power the micro:bit from its own USB cable or battery pack.
+
+### Connecting the micro:bit with M3 bolts
+
+Crocodile clips slip off when the station gets bumped. Instead, fit an **M3 ring terminal** to the end of each of the two wires, and bolt them through the micro:bit's large **P0** and **GND** rings with an **M3 bolt and nut**. Tighten them just firmly enough that the terminal can't turn; the rings are copper pads on the circuit board, so don't overtighten. Keep the two bolts from touching anything else metal.
+
+![micro:bit wiring: P0 and GND bolted with ring terminals, 74AHCT125 on the breadboard](docs/images/microbit_wiring.jpg)
+
+*Bench wiring: ring terminals bolted to P0 (white wire to the chip) and GND, the 74AHCT125 level shifter and 100 µF capacitor on the breadboard, and the 5 V supply feeding the rails.*
+
+![The finished station: micro:bit and breadboard in a clear case, taped in place](docs/images/microbit_installed.jpg)
+
+*Installed: the micro:bit and breadboard in a clear box, taped in place out of reach, with the light string's plug coming out the side.*
 
 ### Programming in Python
 
@@ -106,7 +133,7 @@ If colours look mixed up, change the format to **RGB (GRB format)**.
 | Red shows as green | Colour order | Flip `RGB_STRIP`, or the MakeCode format |
 | First LED right, the rest wrong or random | Data at the wrong end, or a bad joint | Data must enter at the string's DI end; check the plug between strings |
 | Flicker or random colours | Missing resistor or ground | Add the 330 Ω resistor in the data line; check grounds |
-| Works, then stops when touched | Loose micro:bit connection | Use a breakout board or MakerBit instead of crocodile clips |
+| Works, then stops when touched | Loose micro:bit connection | Bolt ring terminals to P0 and GND with M3 bolts and nuts instead of crocodile clips |
 | Far end dim or orange | Voltage drop on long runs | Lower `BRIGHTNESS`, or feed power into both ends |
 
 ## Arduino tree
