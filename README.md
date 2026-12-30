@@ -60,9 +60,9 @@ Crocodile clips slip off when the station gets bumped. Instead, fit an **M3 ring
 
 ![micro:bit wiring: P0 and GND bolted with ring terminals, 74AHCT125 on the breadboard](docs/images/microbit_wiring.jpg)
 
-*Bench wiring: ring terminals bolted to P0 (white wire to the chip) and GND, the 74AHCT125 level shifter and 100 µF capacitor on the breadboard, and the 12 V → 5 V converter feeding the rails.*
+*Bench wiring: ring terminals bolted to P0 (white wire to the chip) and GND, the 74AHCT125 level shifter and 100 µF capacitor on the breadboard, and the 5 V supply feeding the rails.*
 
-![The finished station: micro:bit and breadboard in a clear case, taped down beside the tree](docs/images/microbit_installed.jpg)
+![The finished station: micro:bit and breadboard in a clear case, taped in place](docs/images/microbit_installed.jpg)
 
 *Installed: the micro:bit and breadboard in a clear box, taped in place out of reach, with the light string's plug coming out the side.*
 
