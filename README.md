@@ -8,6 +8,18 @@ Programmable Christmas lights for Steamoji Victoria: a **micro:bit light station
 | `makecode/` | The same Christmas patterns for MakeCode (JavaScript that converts to blocks) |
 | `arduino/` | Arduino Uno sketches for the tree (one folder per sketch, as the Arduino IDE expects) |
 
+## micro:bit or Arduino?
+
+Either board can run the lights; they suit different jobs.
+
+| | micro:bit | Arduino Uno |
+| --- | --- | --- |
+| **Hardware** | More parts: its 3.3 V signal needs the 74AHCT125 level shifter, a 5 V supply for the chip and a breadboard | Simpler: its 5 V data pin drives the lights directly through one 330 Ω resistor, and it can run from the 12 V supply |
+| **Coding** | Easy: Python or MakeCode blocks in a web browser, made for kids | Harder: C++ in the Arduino IDE, with libraries to install and code to compile |
+| **Best for** | A station kids program themselves | A fixed display that grown-ups set up, like the tree with its dial panel |
+
+The micro:bit build is below; the Arduino option is under [Arduino tree](#arduino-tree).
+
 ## micro:bit light station
 
 ### Parts
